@@ -1,9 +1,9 @@
 {
-    "name": "zhero/ai-client",
+    "name": "zherooo/ai-client",
     "description": "统一 AI 客户端 SDK，支持百度千帆、火山引擎、腾讯混元、OpenAI 等多个平台",
     "type": "library",
     "keywords": ["ai", "llm", "deepseek", "qwen", "openai", "volcengine", "qianfan", "hunyuan"],
-    "homepage": "https://github.com/zhero/ai-client",
+    "homepage": "https://github.com/zherooo/ai-client",
     "license": "MIT",
     "autoload": {
         "psr-4": {

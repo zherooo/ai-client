@@ -129,25 +129,25 @@ raw array
 
 ---
 
-# 模型抽象
+# 模型使用
 
-SDK 使用统一模型名：
+用户直接指定具体模型名称：
 
-deepseek  
-qwen  
-doubao  
-hunyuan  
-gpt
+```php
+$request->model = 'deepseek-v3';  // 火山引擎
+$request->model = 'qwen-max';     // 百度千帆
+$request->model = 'gpt-4';        // OpenAI
+$request->model = 'hunyuan-pro';  // 腾讯混元
+```
 
-不同平台映射：
+也可以在 Factory 配置中设置默认模型：
 
-deepseek
-
-qianfan → deepseek-chat  
-volcengine → deepseek-v3  
-openai → deepseek-chat
-
-通过 ModelRegistry 实现。
+```php
+$ai = AiFactory::make('volcengine', [
+    'api_key' => 'xxx',
+    'model' => 'deepseek-v3',  // 默认模型
+]);
+```
 
 ---
 
@@ -225,17 +225,59 @@ openai
 
 # 使用示例
 
+## 安装
+
+```bash
+composer require zherooo/ai-client
+```
+
+## 快速开始
+
 ```php
-$ai = AiFactory::make("volcengine",[
-    "api_key"=>"xxx"
+use AiClient\Factory\AiFactory;
+use AiClient\Request\ChatRequest;
+
+// 创建客户端
+$ai = AiFactory::make('volcengine', [
+    'api_key' => 'your-api-key',
+    'model' => 'deepseek-v3',  // 设置默认模型
 ]);
 
+// 创建请求
 $request = new ChatRequest();
+$request->prompt = '写一首诗';
 
-$request->prompt="写一首诗";
-
-$request->model="deepseek";
-
-$response=$ai->chat($request);
-
+// 发送请求
+$response = $ai->chat($request);
 echo $response->content;
+```
+
+## 流式输出
+
+```php
+$ai->chatStream($request, function (array $data) {
+    echo $data['choices'][0]['delta']['content'] ?? '';
+});
+```
+
+## 请求中覆盖模型
+
+```php
+$request = new ChatRequest();
+$request->prompt = '你好';
+$request->model = 'qwen-max';  // 覆盖默认模型
+
+$response = $ai->chat($request);
+```
+
+## 多轮对话
+
+```php
+$request = new ChatRequest();
+$request->messages = [
+    ['role' => 'system', 'content' => '你是一个助手'],
+    ['role' => 'user', 'content' => '你好'],
+];
+
+$response = $ai->chat($request);
+```
